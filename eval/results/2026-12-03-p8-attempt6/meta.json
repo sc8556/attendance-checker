@@ -1,0 +1,56 @@
+{
+  "label": "2026-12-03-p8-attempt6",
+  "official": true,
+  "note": "E011·E012의 데모 이름 변경. 지시 p7→p8. 공식 문항·기대값·통과 기준 변경 없음.",
+  "started_at": "2026-12-03T23:33:37",
+  "git": {
+    "commit": "a83f25e",
+    "dirty": false
+  },
+  "model": {
+    "model": "qwen3:4b-instruct",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama_version": "0.35.1"
+  },
+  "prompt_version": "p8",
+  "prompt_fingerprint": "5281280b7ad1",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 2048,
+    "num_predict": 300
+  },
+  "questions_version": "q1",
+  "questions_sha256": "b25dbdb14f6b",
+  "data_fingerprint": "ed9a9649de4a",
+  "host": {
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "cpu": "AMD Ryzen 5 7500F 6-Core Processor",
+    "cpus": 12,
+    "mem_total_kb": 7811860
+  },
+  "warmup": {
+    "question": "워밍업: 9월 9일 기록 없음 보여줘",
+    "note": "모델 적재용. 점수에 포함하지 않음",
+    "raw": "{\"action\": \"query\", \"date_from\": \"2026-09-09\", \"date_to\": \"2026-09-09\", \"employee_id\": null, \"issue_type\": \"기록 없음\", \"min_difference_minutes\": null, \"query_type\": \"issues\", \"question\": null, \"time_side\": null}",
+    "elapsed_seconds": 33.057,
+    "load_seconds": 5.859,
+    "prompt_eval_seconds": 16.952,
+    "eval_seconds": 10.208,
+    "prompt_tokens": 1622,
+    "output_tokens": 80
+  },
+  "finished_at": "2026-12-03T23:38:37",
+  "summary": {
+    "passed": 24,
+    "total": 24,
+    "elapsed_seconds": {
+      "min": 8.193,
+      "median": 11.831,
+      "max": 18.562,
+      "mean": 12.483
+    },
+    "failed_runs": []
+  }
+}
