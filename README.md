@@ -2,7 +2,8 @@
 
 [![tests](https://github.com/sc8556/attendance-checker/actions/workflows/test.yml/badge.svg)](https://github.com/sc8556/attendance-checker/actions/workflows/test.yml)
 
-수기 근태 기록과 출입 단말 기록을 대조해서 문제가 있는 기록을 찾고, 말로 질문하면 AI가 조건을 뽑아 조회해 주는 앱. 같은 판정을 MCP 서버로도 열어 두어 Claude Code 같은 AI 도구에서 바로 조회할 수 있음.
+수기 근태 기록과 출입 단말 기록을 대조해서 문제가 있는 기록을 찾고, 자연어로 질문하면 AI가 조건을 뽑아 조회해 주는 앱. 
+같은 판정을 MCP 서버로도 열어 두어 Claude Code 같은 AI 도구에서 바로 조회할 수 있음.
 
 | 항목 | 내용 |
 |---|---|
