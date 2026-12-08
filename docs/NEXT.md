@@ -1,27 +1,29 @@
-# 이어서 할 내용 (2026-11-25 기준)
+# 이어서 할 내용 (2026-12-08 기준)
 
 다른 PC의 Claude Code에서 바로 이어서 할 수 있게 적어 둔 메모. 공개 저장소이므로 회사, 소속, 실존 인물, 내부 주소는 적지 않는다. 데이터는 가짜 데이터만 쓴다.
 
-Ollama가 있는 PC의 Claude Code에서 처음 할 말: 『docs/NEXT.md를 읽고, 「다음 할 일」 1번부터 도와줘』
+Claude Code에서 처음 할 말: 『docs/NEXT.md를 읽고, 「코드 공부 이어서 하기」의 다음 부분부터 도와줘』
 
-## 코드 공부 이어서 하기 (2026-11-25)
+## 코드 공부 이어서 하기 (2026-12-05)
 
-- 오늘 본 흐름은 `nl_query.ask()`가 `ai.extract()`로 모델을 호출하고, 응답의 `raw`를 `parse()`에 넘기는 부분까지. `raw`는 JSON 형식의 문자열이고, `parse()`는 이를 파이썬 딕셔너리로 변환한 뒤 필수 항목과 값을 검사함.
+- 2026-11-25에 본 흐름은 `nl_query.ask()`가 `ai.extract()`로 모델을 호출하고, 응답의 `raw`를 `parse()`에 넘기는 부분까지. `raw`는 JSON 형식의 문자열이고, `parse()`는 이를 파이썬 딕셔너리로 변환한 뒤 필수 항목과 값을 검사함.
 - 오류 흐름도 확인함. `resp.raise_for_status()`가 HTTP 오류를 알리면 `extract()`가 `AIError`를 발생시키고 `ask()`가 받아 처리함. 조회 조건 검증에 실패하면 `parse()`에서 `InvalidResponse`가 발생함.
-- 다음에 시작할 함수는 [`applied_conditions(cond)`](../nl_query.py#L110). “퇴근 미태그 보여줘”를 예로, `parsed`에서는 날짜가 둘 다 `None`인데 `applied`에서는 왜 9월 1일과 14일이 되는지 한 줄씩 따라가기. 그다음 `run_query()`에서 이 조건을 어느 조회 함수에 넘기는지 확인하기.
+- 2026-12-05에 `parse()`와 `applied_conditions()`를 끝냄. `parse()`는 `json.loads()`로 변환한 뒤 세 단계로 검사함(항목 이름, 항목별 값, 항목끼리의 조합). `applied_conditions()`는 비어 있는 날짜를 데모 기간으로 채우고, 일부만 겹치는 기간을 보유 기간으로 자르고, 화면에 보여 줄 이름표(`labels`)를 붙임.
+- 다음에 시작할 부분은 [`ask()`의 나머지](../nl_query.py#L182)(182~203줄). 기간 밖, 없는 직원, DB 오류에서 멈추는 조건과 각각의 `status` 값(`out_of_range`, `unknown_employee`, `db_error`, `ok`, `empty`)을 한 줄씩 따라가기. 이때 [`run_query()`](../nl_query.py#L145)가 조건을 어느 조회 함수에 넘기는지도 확인하기.
+- 그다음 `queries.py`(조회 함수 5개), 마지막에 `checks.py`(판정 SQL).
 
-## 다음 할 일 (2026-11-25 결정)
+## 다음 할 일 (2026-11-25 결정, 2026-12-04 모두 완료)
 
-브랜치는 `e011-fake-name`에서 한다. `mcp-server`가 아님(E011 이름 변경 커밋이 이 브랜치에만 있음).
+브랜치는 `e011-fake-name`에서 했음. 지금은 `main`에 합쳐졌으므로 `main`에서 한다.
 
-1. 6차 AI 평가(24회). E011 이름 변경으로 AI 지시가 p7에서 p8로 바뀌었기 때문. Ollama와 모델 준비 후 실행
+1. 완료(2026-12-03): 6차 AI 평가(24회). 24/24 통과. 결과는 [`eval/results/2026-12-03-p8-attempt6/`](../eval/results/2026-12-03-p8-attempt6/summary.md). E011 이름 변경으로 AI 지시가 p7에서 p8로 바뀌었기 때문. Ollama와 모델 준비 후 실행
    ```bash
    ollama pull qwen3:4b-instruct
    uv run python eval/run_eval.py --label <실행 날짜>-p8-attempt6 --note "E011·E012의 데모 이름 변경. 지시 p7→p8. 공식 문항·기대값·통과 기준 변경 없음."
    ```
    결과는 `eval/results/<label>/`에 생김. 실패해도 기록은 지우지 않는다
-2. README 고치기. 평가 표 6차 줄의 「아직 실행 전」을 결과(예: 24/24)로 바꾸고, 맨 위 표의 「(5차)」를 결과에 맞게 고침. 결과 폴더와 함께 커밋
-3. `main`에 합치기. `e011-fake-name`을 `main`에 합치고 push는 작성자가 직접 함. 합치면 공개용 설계 문서와 MCP 절이 저장소 첫 화면에 반영됨
+2. 완료(2026-12-04): README 고치기. 평가 표 6차 줄과 맨 위 표에 24/24를 적고 결과 폴더와 함께 커밋함(8ed98ff)
+3. 완료(2026-12-04): `main`에 합치기. `e011-fake-name`을 `main`에 합치고 작성자가 직접 push함. `origin/main`에 반영됨
 
 정한 것: git 기록에 남은 옛 설계 문서와 실명은 지우지 않고 그대로 둠(2026-11-25)
 
@@ -41,11 +43,19 @@ Ollama가 있는 PC의 Claude Code에서 처음 할 말: 『docs/NEXT.md를 읽�
 ```bash
 git clone https://github.com/sc8556/attendance-checker.git   # 이미 있으면 git pull
 cd attendance-checker
-git checkout e011-fake-name
 uv venv
 uv pip install -r requirements.txt -r requirements-dev.txt -r requirements-mcp.txt
-uv run python seed.py     # 가짜 DB 만들기. 이미 있던 PC도 E011 이름이 바뀌었으니 다시 실행
+uv run python seed.py     # 가짜 DB 만들기. 이미 있던 PC도 E011·E012 이름이 바뀌었으니 다시 실행
 uv run pytest -q          # 80 passed 가 나와야 함
+```
+
+`uv`가 없는 PC에서는 `venv` 폴더의 Python을 쓴다(2026-12-08 확인). `mcp` 패키지가 없으면 MCP 테스트 27개가 실행되지 않고 53개만 통과하므로 `requirements-mcp.txt`도 설치한다.
+
+```bash
+python3 -m venv venv      # venv 폴더가 이미 있으면 건너뜀
+./venv/bin/pip install -r requirements.txt -r requirements-dev.txt -r requirements-mcp.txt
+./venv/bin/python seed.py
+./venv/bin/python -m pytest -q   # 80 passed 가 나와야 함
 ```
 
 Claude Code에 MCP 등록. 저장소 폴더에서 실행한다.
@@ -61,9 +71,9 @@ claude mcp list           # attendance: ... ✔ Connected
 
 1. 완료(2026-11-25): `docs/2026-11-09-mcp-design.md` 채우기. 작성자 인터뷰 답으로 채운 뒤(2026-11-17) 작성자가 문장마다 확인하고 고침
 2. 완료(2026-11-25): 코드를 일부러 바꿔(`mode=ro` 제거, `TIME_DIFF_MINUTES` 10→50) 테스트가 깨지는 것을 확인한 뒤 되돌림. 결과는 설계 메모 「테스트로 확인한 것」
-3. 결정(2026-11-25): 6차 평가 뒤 `main`에 합침. 위 「다음 할 일」 참고
+3. 완료(2026-12-04): 6차 평가 뒤 `main`에 합침. 위 「다음 할 일」 참고
 4. 선택: README 맨 위에 「어디를 보면 되는지」 한 줄. SQL은 `checks.py`·`queries.py`, 서버는 `app.py`·`mcp_server.py`, 검증은 `tests/`·`eval/`
-5. 완료(2026-11-25): E011 이름을 지어낸 이름(송지호)으로 바꿈. AI 지시가 p8로 바뀌어 6차 평가(24회)는 위 「다음 할 일」 1번
+5. 완료(2026-11-25): E011 이름을 지어낸 이름(송지호)으로 바꿈. AI 지시가 p8로 바뀌어 6차 평가(24회)를 함(2026-12-03, 24/24)
 6. 완료(2026-11-17): `docs/2026-09-27-attendance-checker-design.md`를 공개용으로 다시 씀. 업체명, 소속, 실제 업무 내용, AI 대화 기록을 빼고 결정과 근거만 남김. 이전 내용은 git 기록에는 남아 있음
 
 ## 안 하기로 한 것과 이유
