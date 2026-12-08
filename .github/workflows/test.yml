@@ -1,0 +1,24 @@
+# push와 pull request 때마다 빈 리눅스 컴퓨터에서 테스트 80개를 실행한다.
+# 테스트는 AI 대신 정해진 답을 넣으므로 Ollama가 필요 없다. AI 평가(eval/)는 여기서 실행하지 않는다.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: 패키지 설치
+        run: pip install -r requirements.txt -r requirements-dev.txt -r requirements-mcp.txt
+      - name: 테스트 실행
+        run: python -m pytest -q

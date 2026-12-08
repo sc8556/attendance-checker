@@ -1,12 +1,14 @@
 # 근태 점검 (attendance-checker)
 
+[![tests](https://github.com/sc8556/attendance-checker/actions/workflows/test.yml/badge.svg)](https://github.com/sc8556/attendance-checker/actions/workflows/test.yml)
+
 수기 근태 기록과 출입 단말 기록을 대조해서 문제가 있는 기록을 찾고, 말로 질문하면 AI가 조건을 뽑아 조회해 주는 앱. 같은 판정을 MCP 서버로도 열어 두어 Claude Code 같은 AI 도구에서 바로 조회할 수 있음.
 
 | 항목 | 내용 |
 |---|---|
 | 기술 | Python Flask, SQLite, Ollama + Qwen3 4B, MCP(Python SDK), Docker |
 | AI 역할 | 질문에서 조회 조건만 뽑음. 실제 조회는 앱에 미리 만들어 둔 SQL이 함 |
-| 검증 | 정답 12건 자동 테스트 통과(화면·MCP 경로 모두), AI 평가 24회 중 24회 통과(6차) |
+| 검증 | 정답 12건 자동 테스트 통과(화면·MCP 경로 모두, push마다 GitHub Actions로 실행), AI 평가 24회 중 24회 통과(6차) |
 | 데이터 | 시연용 가짜 데이터 (직원 12명, 2026-09-01부터 09-14까지 평일) |
 
 ## 화면
@@ -205,6 +207,7 @@ python eval/run_eval.py --label <이름> --note "<이유>"   # AI 평가 24회
 | `app.py`, `templates/`, `static/` | 웹 화면 |
 | `mcp_server.py` | MCP 서버. 읽기 전용 도구 4개, 조건 검사는 `nl_query.py` 재사용 |
 | `tests/` | 자동 테스트 80개 |
+| `.github/workflows/test.yml` | push할 때마다 테스트 80개를 GitHub Actions로 실행. AI 평가는 실행하지 않음 |
 | `eval/` | AI 평가 질문, 실행 스크립트, 결과 기록 |
 | `Dockerfile`, `entrypoint.sh` | 앱과 AI 모델을 이미지 하나로 묶음 |
 
